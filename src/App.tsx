@@ -1,19 +1,17 @@
-import { useState } from "react";
+import { useState } from "react"
+import { ToggleApp } from "./toggleApp/toggleApp"
+import {
+  toggleReducer,
+  customToggleReducer,
+} from "./toggleApp/reducers/toggleReducer"
 
 function App() {
-  const [count, setCount] = useState(0);
-
   return (
     <>
-      <button
-        type="button"
-        className="counter"
-        onClick={() => setCount((count) => count + 1)}
-      >
-        Count is {count}
-      </button>
+      <ToggleApp reducer={toggleReducer} />
+      <ToggleApp reducer={customToggleReducer} />
     </>
-  );
+  )
 }
 
-export default App;
+export default App
