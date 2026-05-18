@@ -6,6 +6,7 @@ interface Props {
   addToCart: (product: Product) => void
 }
 export function ProductCard({ product, addToCart }: Props) {
+  console.log("ProductCard rendering ...")
   return (
     <div style={styles.card}>
       <span style={{ fontSize: 32 }}>{product.emoji}</span>

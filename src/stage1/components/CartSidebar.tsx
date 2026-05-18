@@ -9,6 +9,7 @@ interface Props {
 export function CartSidebar({ items, onRemove, onClear }: Props) {
   const total = items.reduce((total, item) => total + item.price * item.qty, 0)
 
+  console.log("CartSidebar rendering ...")
   return (
     <aside style={styles.sidebar}>
       <h3 style={styles.sidebarTitle}>Carrito ({items.length})</h3>
