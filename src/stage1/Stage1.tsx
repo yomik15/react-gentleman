@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { styles } from "../styles/styles.ts"
 import { Navbar, ProductCard, CartSidebar } from "./components"
 export interface Product {
@@ -38,6 +38,18 @@ export default function Stage1() {
   // Estado local - solo accesible aqui y en hijos via props
   const [items, setItems] = useState<Item[]>([])
 
+  const addToCartRef = useRef(addToCart)
+
+  // render recreate all functions props again not equality reference persist
+  useEffect(() => {
+    // addToCart:render auto update ,
+    console.log(
+      "addToCart recreated new function ?",
+      addToCart !== addToCartRef.current,
+    )
+    // addToCartRef:manual post render update
+    addToCartRef.current = addToCart
+  }, [addToCart])
   // Logica de agregar -  mezcla de UI y logica de negocio
 
   function addToCart(product: Product) {
