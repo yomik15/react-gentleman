@@ -1,19 +1,11 @@
-import { useState } from "react";
-
+import { useState } from "react"
+import Stage1 from "./stage1/Stage1"
 function App() {
-  const [count, setCount] = useState(0);
-
   return (
     <>
-      <button
-        type="button"
-        className="counter"
-        onClick={() => setCount((count) => count + 1)}
-      >
-        Count is {count}
-      </button>
+      <Stage1 />
     </>
-  );
+  )
 }
 
-export default App;
+export default App
