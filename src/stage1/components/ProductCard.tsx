@@ -1,4 +1,4 @@
-import { useEffect } from "react"
+import { useEffect, memo } from "react"
 import { styles } from "../../styles/styles"
 import type { Product } from "../Stage1"
 interface Props {
@@ -6,7 +6,10 @@ interface Props {
   product: Product
   addToCart: (product: Product) => void
 }
-export function ProductCard({ product, addToCart }: Props) {
+export const ProductCard = memo(function ProductCard({
+  product,
+  addToCart,
+}: Props) {
   console.log(
     "ProductCard rendering could be include CartSidebar/Navbar setItem() updates ...",
   )
@@ -28,4 +31,4 @@ export function ProductCard({ product, addToCart }: Props) {
       </button>
     </div>
   )
-}
+})

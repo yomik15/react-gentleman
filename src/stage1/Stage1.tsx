@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, useCallback } from "react"
 import { styles } from "../styles/styles.ts"
-import { Navbar, ProductCard, CartSidebar } from "./components"
+import { Navbar, CartSidebar, ProductCard } from "./components"
 export interface Product {
   id: number
   name: string
@@ -38,6 +38,22 @@ export default function Stage1() {
   // Estado local - solo accesible aqui y en hijos via props
   const [items, setItems] = useState<Item[]>([])
 
+  // Si la funcion addToCart nunca va cambiar podemos memoizar la funcion para evitar recrearse en cada render
+  const addToCart = useCallback(function (product: Product) {
+    setItems((prev) => {
+      // const existing = prev.filter((item) => item.id === product.id)
+      const existing = prev.find((item) => item.id === product.id)
+
+      if (existing) {
+        // === if(existing!==undefined){}
+        return prev.map((item) =>
+          item.id === product.id ? { ...item, qty: item.qty + 1 } : item,
+        )
+      }
+      return [...prev, { ...product, qty: 1 }]
+    })
+  }, [])
+
   const addToCartRef = useRef(addToCart)
 
   // render recreate all functions props again not equality reference persist
@@ -52,21 +68,7 @@ export default function Stage1() {
   }, [addToCart])
   // Logica de agregar -  mezcla de UI y logica de negocio
 
-  function addToCart(product: Product) {
-    setItems((prev) => {
-      // const existing = prev.filter((item) => item.id === product.id)
-      const existing = prev.find((item) => item.id === product.id)
-
-      if (existing) {
-        // === if(existing!==undefined){}
-        return prev.map((item) =>
-          item.id === product.id ? { ...item, qty: item.qty + 1 } : item,
-        )
-      }
-      return [...prev, { ...product, qty: 1 }]
-    })
-  }
-
+  // Otros funciones Handler
   function removeFromCart(id: number) {
     return setItems((prev) => prev.filter((item) => item.id !== id))
     // return items.filter((item)=>item.id!==id)
@@ -75,6 +77,7 @@ export default function Stage1() {
   function clearCart() {
     return setItems([])
   }
+
   return (
     <div style={styles.page}>
       {/* ⚠ qty tiene que bajar como prop */}
