@@ -51,11 +51,13 @@ export default function Stage2() {
     dispatchRef.current = dispatch
   }, [dispatch])
 
-  // funcion definida dentro componente que actualiza estados state's es inestable sin importa que envuelve una funcion estable dispatch() por tanto hace inestable tambien dispatch() envuelta (pierde su condicion estable y se recrea en renders)
-  function trackedDispatch(action: Action) {
-    // si no esta embebida(envuelta) esta funcion estable no recrea en cada render
-    dispatch(action)
-  }
+  // useCallback transforma funcion inestable como dependiente de closure dispatch estable(viene de ⬆ scope const[..,dispatch]=useReducer()) y se convierte en estable
+  const trackedDispatch = useCallback(
+    function (action: Action) {
+      dispatch(action)
+    },
+    [dispatch], // dispatch es estable → misma garantía que [] pero sin mentirle al linter
+  )
 
   return (
     <div style={styles.page}>
