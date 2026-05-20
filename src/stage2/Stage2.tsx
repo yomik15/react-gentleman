@@ -9,6 +9,7 @@ import {
   Navbar,
   CartSidebar,
   ProductCard,
+  ActionLog,
 } from "./components"
 import {
   Products,
@@ -40,6 +41,12 @@ export default function Stage2() {
     items: [],
   })
 
+  // Wrapper para loguear acciones y probar el diagnóstico
+  const [actionLog, dispatchActionLog] = useReducer(
+    (log, action): Action[] => [...log, action],
+    [],
+  )
+
   // render recreate dispatch function ?
   const dispatchRef = useRef(dispatch)
 
@@ -55,8 +62,9 @@ export default function Stage2() {
   const trackedDispatch = useCallback(
     function (action: Action) {
       dispatch(action)
+      dispatchActionLog(action)
     },
-    [dispatch], // dispatch es estable → misma garantía que [] pero sin mentirle al linter
+    [dispatch, dispatchActionLog], // dispatch es estable → misma garantía que [] pero sin mentirle al linter
   )
 
   return (
@@ -89,6 +97,8 @@ export default function Stage2() {
           // onClear={clearCart}
         />
       </div>
+
+      <ActionLog log={actionLog} />
     </div>
   )
 }
