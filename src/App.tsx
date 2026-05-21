@@ -8,9 +8,7 @@ function App() {
     <>
       {/* <Stage1 /> */}
       {/* <Stage2 /> */}
-      <CartProvider>
-        <Stage3 />
-      </CartProvider>
+      <Stage3 />
     </>
   )
 }

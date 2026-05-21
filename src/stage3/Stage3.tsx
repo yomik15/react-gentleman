@@ -19,6 +19,8 @@ import {
 import { type Action } from "./reducers/types/reducer-types.ts"
 import { cartReducer } from "./reducers/cartReducer.ts"
 
+import { CartProvider } from "./contexts/contexts.tsx"
+
 // Solo el Provider y el arbol de componentes
 export default function Stage3() {
   // // useReducer centraliza el manejo de estados/acciones
@@ -53,39 +55,41 @@ export default function Stage3() {
   // )
 
   console.log(
-    "Stage3 NO re-renderiza (no consume ningún contexto)",
+    "Stage3/App(Padre) NO re-renderiza (no consumen ningún contexto/estados)",
   )
   return (
-    <div style={styles.page}>
-      {/* ⚠ qty tiene que bajar como prop */}
-      <Navbar
-      // qty={state.items.reduce(
-      //   (sum, item) => sum + item.qty,
-      //   0,
-      // )}
-      />
-      <div style={styles.main}>
-        <div>
-          <h2 style={styles.sectionTitle}>Productos</h2>
-          <div style={styles.grid}>
-            {Products.map((p) => (
-              <ProductCard
-                key={p.id}
-                product={p}
-                // dispatch={trackedDispatch}
-              />
-            ))}
-          </div>
-        </div>
-
-        <CartSidebar
-        // items={state.items}
-        // dispatch={trackedDispatch}
-        // onRemove={removeFromCart}
-        // onClear={clearCart}
+    <CartProvider>
+      <div style={styles.page}>
+        {/* ⚠ qty tiene que bajar como prop */}
+        <Navbar
+        // qty={state.items.reduce(
+        //   (sum, item) => sum + item.qty,
+        //   0,
+        // )}
         />
+        <div style={styles.main}>
+          <div>
+            <h2 style={styles.sectionTitle}>Productos</h2>
+            <div style={styles.grid}>
+              {Products.map((p) => (
+                <ProductCard
+                  key={p.id}
+                  product={p}
+                  // dispatch={trackedDispatch}
+                />
+              ))}
+            </div>
+          </div>
+
+          <CartSidebar
+          // items={state.items}
+          // dispatch={trackedDispatch}
+          // onRemove={removeFromCart}
+          // onClear={clearCart}
+          />
+        </div>
+        <StateInspector />
       </div>
-      <StateInspector />
-    </div>
+    </CartProvider>
   )
 }
