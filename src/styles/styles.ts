@@ -1,4 +1,3 @@
-// ─── ESTILOS ─────────────────────────────────────────────
 export const styles = {
   page: {
     fontFamily: "system-ui, sans-serif",
@@ -10,7 +9,7 @@ export const styles = {
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
-    background: "#1e3a5f",
+    background: "#2e1065",
     padding: "12px 20px",
     borderRadius: 10,
     marginBottom: 20,
@@ -21,7 +20,7 @@ export const styles = {
     fontSize: 18,
   },
   cartBadge: {
-    background: "#3b82f6",
+    background: "#7c3aed",
     color: "white",
     padding: "4px 12px",
     borderRadius: 20,
@@ -38,6 +37,12 @@ export const styles = {
     display: "grid",
     gridTemplateColumns: "1fr 1fr",
     gap: 12,
+  },
+  grid2: {
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: 12,
+    marginTop: 10,
   },
   card: {
     border: "1px solid #e2e8f0",
@@ -57,7 +62,7 @@ export const styles = {
     fontSize: 14,
   },
   btn: {
-    background: "#2563eb",
+    background: "#7c3aed",
     color: "white",
     border: "none",
     padding: "8px 16px",
@@ -115,7 +120,7 @@ export const styles = {
     margin: "10px 0",
   },
   total: {
-    textAlign: "right" as const,
+    textAlign: "right",
     marginBottom: 10,
     fontSize: 15,
   },
@@ -130,28 +135,27 @@ export const styles = {
   },
   debug: {
     marginTop: 20,
-    background: "#eff6ff",
-    border: "1px solid #bfdbfe",
+    background: "#faf5ff",
+    border: "1px solid #e9d5ff",
     borderRadius: 10,
     padding: 16,
   },
-  logEntry: {
-    padding: "4px 0",
-    borderBottom: "1px solid #dbeafe",
+  infoBox: {
+    background: "white",
+    border: "1px solid #e9d5ff",
+    borderRadius: 8,
+    padding: 12,
     fontSize: 13,
+    color: "#374151",
+    lineHeight: 1.6,
   },
-  logType: {
-    background: "#1e3a5f",
-    color: "#93c5fd",
-    padding: "1px 8px",
-    borderRadius: 4,
+  pre: {
+    background: "#2e1065",
+    color: "#c4b5fd",
+    padding: 12,
+    borderRadius: 8,
     fontSize: 12,
-  },
-  logDetail: { color: "#374151", marginLeft: 6 },
-  hint: {
-    marginTop: 10,
-    color: "#1e40af",
-    fontSize: 13,
-    lineHeight: 1.5,
+    maxHeight: 120,
+    overflowY: "auto" as const,
   },
 }
