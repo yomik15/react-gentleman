@@ -1,19 +1,11 @@
-import { useState } from "react";
+import { Counter } from "./01-context/Counter.tsx"
 
 function App() {
-  const [count, setCount] = useState(0);
-
   return (
     <>
-      <button
-        type="button"
-        className="counter"
-        onClick={() => setCount((count) => count + 1)}
-      >
-        Count is {count}
-      </button>
+      <Counter />
     </>
-  );
+  )
 }
 
-export default App;
+export default App
