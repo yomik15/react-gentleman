@@ -1,9 +1,12 @@
 import { useRef } from "react"
 // import { CounterProvider, useCounter } from "./context/CounterContext"
 
-import { useCounterStore } from "./hooks/useCounterStore"
+// import { useCounterStore } from "./hooks/useCounterStoreOld2.ts"
+import { useCounterStore } from "./hooks/useCounterStore.ts"
 
 import { useFlash } from "./hooks/useFlash"
+
+import { increment, decrement, reset } from "./hooks/useCounterStore.ts"
 
 import { useShallow } from "zustand/shallow"
 
@@ -41,9 +44,9 @@ export function CountControls() {
   //     reset: state.reset,
   //   })),
   // )
-  const { increment, decrement, reset } = useCounterStore(
-    (state) => state.actions,
-  )
+  // const { increment, decrement, reset } = useCounterStore(
+  //   (state) => state.actions,
+  // )
 
   const cardRef = useRef<HTMLDivElement>(null)
   const renders = useFlash(cardRef)
@@ -70,14 +73,15 @@ export function CountControls() {
     </div>
   )
 }
-function incrementOutsideReactOld(increment: () => void) {
-  console.log("depends of pass in entire function")
-  increment()
-}
+// function incrementOutsideReactOld(increment: () => void) {
+//   console.log("depends of pass in entire function")
+//   increment()
+// }
 
 function incrementOutsideReact() {
   console.log("direct store :independt of pass in react function")
   // useCounterStore.setState({ count: 100 })
   // useCounterStore.getState().increment()
-  useCounterStore.getState().actions.increment()
+  // useCounterStore.getState().actions.increment()
+  increment()
 }
