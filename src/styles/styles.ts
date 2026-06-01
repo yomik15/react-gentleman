@@ -120,7 +120,7 @@ export const styles = {
     margin: "10px 0",
   },
   total: {
-    textAlign: "right",
+    textAlign: "right" as const,
     marginBottom: 10,
     fontSize: 15,
   },
