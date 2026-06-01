@@ -1,19 +1,9 @@
-import { useState } from "react";
+import { useState } from "react"
+import { Counter } from "./zustand/Counter"
 
 function App() {
-  const [count, setCount] = useState(0);
-
-  return (
-    <>
-      <button
-        type="button"
-        className="counter"
-        onClick={() => setCount((count) => count + 1)}
-      >
-        Count is {count}
-      </button>
-    </>
-  );
+  const initialCount = 10
+  return <Counter initialCount={initialCount} />
 }
 
-export default App;
+export default App
