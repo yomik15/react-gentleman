@@ -1,18 +1,39 @@
 import { styles } from "../../styles/styles"
-import type { Item } from "../Stage1"
+import { useCartStore } from "../store/cartStore01.ts"
 
-interface Props {
-  items: Item[]
-  onRemove: (id: number) => void
-  onClear: () => void
-}
-export function CartSidebar({ items, onRemove, onClear }: Props) {
-  const total = items.reduce((total, item) => total + item.price * item.qty, 0)
+export function CartSidebar() {
+  const items = useCartStore((state) => state.items)
+  const add = useCartStore((state) => state.add)
+  const rest = useCartStore((state) => state.rest)
+  const remove = useCartStore((state) => state.remove)
+  const clear = useCartStore((state) => state.clear)
+  // const { add, rest, remove, clear } = useCartStore(
+  //   // useShallow compara las propiedades del objeto en lugar de la referencia completa
+  //   // prevent loop for reference {} udpate re-renders
+  //   useShallow((state) => ({
+  //     add: state.add,
+  //     rest: state.rest,
+  //     remove: state.remove,
+  //     clear: state.clear,
+  //   })),
+  // )
 
+  // const { add, rest, remove, clear } = useCartStore(
+  //   (state) => state.actions,
+  // )
+
+  // const total = items.reduce(
+  //   (total, item) => total + item.price * item.qty,
+  //   0,
+  // )
+
+  const total = 9999999999
   console.log("CartSidebar rendering ...")
   return (
     <aside style={styles.sidebar}>
-      <h3 style={styles.sidebarTitle}>Carrito ({items.length})</h3>
+      <h3 style={styles.sidebarTitle}>
+        Carrito ({items.length})
+      </h3>
       {items.length === 0 && (
         <p style={styles.empty}>Vacio. Agrega productos</p>
       )}
@@ -22,11 +43,35 @@ export function CartSidebar({ items, onRemove, onClear }: Props) {
             {item.emoji}
             {item.name}
           </span>
-          <span>x{item.qty}</span>
           <span>${item.price * item.qty}</span>
-          <button style={styles.removeBtn} onClick={() => onRemove(item.id)}>
-            ❌
-          </button>
+          <div
+            style={{
+              marginLeft: "auto",
+              display: "flex",
+              gap: 4,
+              alignItems: "center",
+            }}
+          >
+            <button
+              style={styles.qtyBtn}
+              onClick={() => rest(item.id)}
+            >
+              ➖
+            </button>
+            <span>x{item.qty}</span>
+            <button
+              style={styles.qtyBtn}
+              onClick={() => add(item)}
+            >
+              ➕
+            </button>
+            <button
+              style={styles.removeBtn}
+              onClick={() => remove(item.id)}
+            >
+              ❌
+            </button>
+          </div>
         </div>
       ))}
 
@@ -36,7 +81,10 @@ export function CartSidebar({ items, onRemove, onClear }: Props) {
           <div style={styles.total}>
             Total: <strong>$ {total}</strong>
           </div>
-          <button style={styles.clearBtn} onClick={onClear}>
+          <button
+            style={styles.clearBtn}
+            onClick={() => clear()}
+          >
             Limpiar carrito
           </button>
         </>

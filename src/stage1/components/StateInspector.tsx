@@ -1,5 +1,5 @@
 import { styles } from "../../styles/styles"
-import { useCartStore } from "../store/cartStore03"
+import { useCartStore } from "../store/cartStore01"
 // ─── Diagnóstico: muestra el estado global en tiempo real ─
 export function StateInspector() {
   // const state = useStateCartCtx()

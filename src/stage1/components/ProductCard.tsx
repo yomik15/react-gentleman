@@ -1,22 +1,34 @@
 import { useEffect, memo } from "react"
 import { styles } from "../../styles/styles"
-import type { Product } from "../Stage1"
-interface Props {
-  // key: number
-  product: Product
-  addToCart: (product: Product) => void
-}
-export const ProductCard = memo(function ProductCard({
+import {
+  useCartStore,
+  type Product,
+} from "../store/cartStore01.ts"
+
+// interface Props {
+//   // key: number
+//   product: Product
+//   dispatch: (action: Action) => void
+// }
+// export const ProductCard = memo(function ProductCard({
+//   product,
+//   dispatch,
+// }: Props) {
+export function ProductCard({
+  //No recibe dispatch props, despacha acciones directamente
   product,
-  addToCart,
-}: Props) {
+}: {
+  product: Product
+}) {
+  const add = useCartStore((state) => state.add)
+  // const add = useCartStore((state) => state.actions.add)
   console.log(
-    "ProductCard rendering could be include CartSidebar/Navbar setItem() updates ...",
+    "ProductCard rendering could be include CartSidebar updates {...} updates ...",
   )
 
   useEffect(() => {
-    console.log("ProductCard rendering by addToCart ")
-  }, [addToCart])
+    console.log("ProductCard rendering by add ")
+  }, [add])
   useEffect(() => {
     console.log("ProductCard rendering by product ")
   }, [product])
@@ -26,9 +38,12 @@ export const ProductCard = memo(function ProductCard({
       <p style={styles.cardName}>{product.name}</p>
       <p style={styles.cardPrice}>$ {product.price}</p>
       {/* addToCart llega como prop drilling in */}
-      <button style={styles.btn} onClick={() => addToCart(product)}>
+      <button
+        style={styles.btn}
+        onClick={() => add(product)}
+      >
         Agregar +
       </button>
     </div>
   )
-})
+}
