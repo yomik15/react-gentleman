@@ -1,12 +1,12 @@
-import { styles } from "../styles/styles.ts"
+import { styles } from "../styles/styles"
 import {
   Navbar,
   CartSidebar,
   ProductCard,
   StateInspector,
-} from "./components/index.ts"
+} from "./components"
 
-import { Products } from "./store/cartStore01.ts"
+import { Products } from "./cartStore01"
 
 export default function Stage1() {
   return (

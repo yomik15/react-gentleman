@@ -1,7 +1,5 @@
-import { styles } from "../../styles/styles.ts"
-// import { useCartStore } from "../store/cartStore02.ts"
-import { useCartStore } from "../store/cartStore01.ts"
-// Children Components receive all for props
+import { styles } from "../../styles/styles"
+import { useCartStore } from "../cartStore01.ts"
 
 // export function Navbar({ qty }: { qty: number }) {
 // No recibe state(qty(items)) props consume ctx directamente

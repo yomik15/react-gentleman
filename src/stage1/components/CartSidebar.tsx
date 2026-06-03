@@ -1,5 +1,5 @@
 import { styles } from "../../styles/styles"
-import { useCartStore } from "../store/cartStore01.ts"
+import { useCartStore } from "../cartStore01.ts"
 
 export function CartSidebar() {
   const items = useCartStore((state) => state.items)

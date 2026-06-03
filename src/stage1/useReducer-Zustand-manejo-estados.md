@@ -419,4 +419,3 @@ La regla práctica en Zustand es:
 - **No necesito el estado anterior →** `set({ ... })`
 - **Necesito leer/calcular desde el estado anterior →** `set((state) => ({ ... }))`
 - Cuando usas la versión con función, normalmente retornas solo las propiedades modificadas (`{ items: ... }`), no `...state`, porque Zustand ya hace el merge superficial por ti.
-

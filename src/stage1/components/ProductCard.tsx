@@ -3,7 +3,7 @@ import { styles } from "../../styles/styles"
 import {
   useCartStore,
   type Product,
-} from "../store/cartStore01.ts"
+} from "../cartStore01.ts"
 
 // interface Props {
 //   // key: number
